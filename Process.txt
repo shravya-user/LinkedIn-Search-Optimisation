@@ -1,0 +1,72 @@
+step 1 :
+create a maven project { file -> new -> Project -> maven -> maven project}
+
+step 2:
+find xpath for username and password area by inspecting, and add them to step 4 java code.
+
+step 3 :
+pom.xml
+
+add dependencies(webdrivermanager , selenium java) from maven central repository. using maven because to avoid more installations.
+
+code:
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>selenium-demo</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>selenium-demo</name>
+  <dependencies>
+  <!-- https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+<dependency>
+    **<groupId>org.seleniumhq.selenium</groupId>**
+
+    **<artifactId>selenium-java</artifactId>**
+
+    **<version>4.35.0</version>**
+
+</dependency>
+<!-- https://mvnrepository.com/artifact/io.github.bonigarcia/webdrivermanager -->
+<dependency>
+    **<groupId>io.github.bonigarcia</groupId>**
+
+    **<artifactId>webdrivermanager</artifactId>**
+
+    **<version>6.2.0</version>**
+
+</dependency>
+</dependencies>
+</project>
+
+step 4:
+create a class
+
+code:
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public final class login {
+
+ 	public static void main(String[] args) {
+ 		// TODO Auto-generated method stub
+ 		//initialize driver
+ 		ChromeDriver driver = new ChromeDriver();
+ 		//launch url
+ 		driver.get("https://practicetestautomation.com/practice-test-login/");
+ 		//enter username n password
+ 		driver.findElement(By.xpath("//input[@id='username']")).sendKeys("student");
+ 		driver.findElement(By.xpath("//input[@id='password']")).sendKeys("Password123");
+ 		//Click on login button
+ 		if(driver.findElement(By.id("submit")).isDisplayed()) {
+ 		    driver.findElement(By.id("submit")).click();
+ 		    System.out.println("CHECK YOU HAVE SUCCESSFULLY LOGGED IN");
+ 		} else {
+ 		    System.out.println("ERROR CHECK YOUR CODE");
+ 		}
+
+ 	}
+
+}
+
+step 5:
+run and check
